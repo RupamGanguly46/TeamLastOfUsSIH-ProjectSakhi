@@ -98,7 +98,7 @@ const PuzzleStats: React.FC = () => {
                 <div>
                     <h3 className="font-semibold text-text-body dark:text-dark-text-body text-sm mb-1">Today's Progress</h3>
                     <div className="w-full bg-white/40 dark:bg-black/20 rounded-full h-2.5">
-                        <div className="bg-gradient-to-r from-calm-cyan to-accent h-2.5 rounded-full" style={{ width: `${progressPercentage}%` }}></div>
+                        <div className="bg-gradient-to-r from-secondary to-accent h-2.5 rounded-full" style={{ width: `${progressPercentage}%` }}></div>
                     </div>
                     <p className="text-right text-xs text-text-muted dark:text-dark-text-muted mt-1">{progress} / 5 completed</p>
                 </div>

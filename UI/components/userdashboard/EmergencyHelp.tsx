@@ -35,7 +35,7 @@ const EmergencyHelp: React.FC = () => {
             </div>
             <div className="text-center my-4">
                <div className="relative w-24 h-24 flex items-center justify-center mx-auto mb-4">
-                  <div className="absolute inset-0 bg-calm-sky-blue/50 rounded-full animate-breathe"></div>
+                  <div className="absolute inset-0 bg-primary-light/50 dark:bg-accent/30 rounded-full animate-breathe"></div>
                   <p className="font-semibold text-text-body dark:text-dark-text-body">Breathe...</p>
                </div>
             </div>

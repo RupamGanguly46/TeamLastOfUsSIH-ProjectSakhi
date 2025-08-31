@@ -1,7 +1,14 @@
 import React, { useState } from 'react';
 import GlassCard from '../common/GlassCard';
 import { MoodEntry } from '../../types';
+// Fix: Removed incorrect TooltipProps from the main 'recharts' import.
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Cell } from 'recharts';
+// Fix: Import `ValueType`, `NameType`, and the correct `TooltipProps` for robust custom tooltip typing.
+// The `TooltipProps` for the `content` prop must be imported from this specific path.
+// Fix: The 'TooltipProps' type from this path was likely renamed to 'DefaultTooltipContentProps' in a 'recharts' update.
+// This change imports 'DefaultTooltipContentProps' and aliases it as 'TooltipProps' to resolve the type error.
+// Fix: Corrected the imported type name from `DefaultTooltipContentProps` to `DefaultTooltipContent` as suggested by the type error.
+import { ValueType, NameType, DefaultTooltipContent as TooltipProps } from 'recharts/types/component/DefaultTooltipContent';
 
 const generateMoodData = (days: number): MoodEntry[] => {
     return Array.from({ length: days }, (_, i) => ({
@@ -23,6 +30,24 @@ const moodEmojis = [
 ];
 
 const moodColors = ['#f87171', '#fbbf24', '#a7f3d0', '#6ee7b7', '#34d399'];
+
+// Fix: Correctly typed the custom tooltip props using ValueType and NameType from the specific import path.
+// This resolves the error where 'payload' and 'label' were not found on the type.
+const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameType>) => {
+  if (active && payload && payload.length) {
+    const moodValue = payload[0].value;
+    if (typeof moodValue !== 'number') return null;
+    
+    const moodInfo = moodEmojis.find(m => m.mood === moodValue);
+    return (
+      <div className="bg-card-bg dark:bg-dark-card-bg backdrop-blur-lg p-3 rounded-lg border border-card-border dark:border-dark-card-border shadow-lg">
+        <p className="font-bold text-text-heading dark:text-dark-text-heading">{label}</p>
+        <p className="text-text-body dark:text-dark-text-body">Mood: {moodInfo?.label}</p>
+      </div>
+    );
+  }
+  return null;
+};
 
 const MoodTracker: React.FC = () => {
   const [todayMood, setTodayMood] = useState<number | null>(null);
@@ -68,10 +93,8 @@ const MoodTracker: React.FC = () => {
             <XAxis dataKey="date" tickLine={false} axisLine={false} fontSize={10} tick={{ fill: 'currentColor' }} />
             <YAxis hide={true} domain={[0, 5]} />
             <Tooltip
-              cursor={{ fill: 'rgba(255, 255, 255, 0.3)' }}
-              contentStyle={{ backgroundColor: 'rgba(255, 255, 255, 0.8)', backdropFilter: 'blur(10px)', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.2)' }}
-              labelStyle={{ fontWeight: 'bold', color: '#111827' }}
-              formatter={(value) => [moodEmojis.find(m => m.mood === value)?.label, 'Mood']}
+              cursor={{ fill: 'currentColor', opacity: 0.1 }}
+              content={<CustomTooltip />}
             />
             <Bar dataKey="mood" radius={[10, 10, 0, 0]}>
                 {currentData.map((entry, index) => (

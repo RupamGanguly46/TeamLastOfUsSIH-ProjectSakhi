@@ -49,7 +49,7 @@ const MemoryMatch: React.FC = () => {
                         style={{ transformStyle: 'preserve-3d' }}
                         disabled={isChecking}
                     >
-                       <div className="absolute w-full h-full bg-gradient-to-br from-calm-mint to-calm-teal rounded-lg [backface-visibility:hidden]"></div>
+                       <div className="absolute w-full h-full bg-gradient-to-br from-primary-light to-secondary/50 dark:from-dark-card-bg dark:to-accent/30 rounded-lg [backface-visibility:hidden]"></div>
                        <div className="absolute w-full h-full bg-white/80 rounded-lg flex items-center justify-center [transform:rotateY(180deg)] [backface-visibility:hidden]">
                          <CardComponent className="w-10 h-10 text-accent" />
                        </div>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import GlassCard from '../common/GlassCard';
 import { YogaPose } from '../../types';
 import { XIcon } from '../common/Icons';
@@ -9,6 +9,8 @@ interface PoseDetailModalProps {
 }
 
 const PoseDetailModal: React.FC<PoseDetailModalProps> = ({ pose, onClose }) => {
+  const [isLoading, setIsLoading] = useState(true);
+
   return (
     <div
       className="fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-center z-50 animate-fade-in"
@@ -37,7 +39,8 @@ const PoseDetailModal: React.FC<PoseDetailModalProps> = ({ pose, onClose }) => {
                     allowFullScreen
                     allow="autoplay; fullscreen; xr-spatial-tracking"
                     src={pose.sketchfabEmbedUrl}
-                    className="w-full h-64 md:h-96 lg:h-[500px] rounded-lg shadow-lg border-0"
+                    onLoad={() => setIsLoading(false)}
+                    className={`w-full h-64 md:h-96 lg:h-[500px] rounded-lg shadow-lg border-0 transition-all duration-700 ease-in-out ${isLoading ? 'blur-lg' : 'blur-0'}`}
                 ></iframe>
             </div>
 

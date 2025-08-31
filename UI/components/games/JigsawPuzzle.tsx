@@ -152,7 +152,7 @@ const JigsawPuzzle: React.FC = () => {
                     <div className="w-full px-4 mb-2">
                          <p className="text-sm text-text-muted mb-1 text-center">Today's Progress: {completedToday} / 5</p>
                          <div className="w-full bg-white/40 rounded-full h-2.5">
-                            <div className="bg-gradient-to-r from-warm-green to-accent h-2.5 rounded-full" style={{ width: `${(completedToday / 5) * 100}%` }}></div>
+                            <div className="bg-gradient-to-r from-primary to-accent h-2.5 rounded-full" style={{ width: `${(completedToday / 5) * 100}%` }}></div>
                         </div>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4">

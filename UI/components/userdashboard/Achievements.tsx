@@ -21,7 +21,7 @@ const Achievements: React.FC = () => {
         <div className="mb-4">
             <h3 className="font-semibold text-text-body dark:text-dark-text-body text-sm mb-1">Wellness Journey</h3>
             <div className="w-full bg-white/40 dark:bg-black/20 rounded-full h-2.5">
-                <div className="bg-gradient-to-r from-calm-cyan to-accent h-2.5 rounded-full" style={{ width: `${journeyProgress}%` }}></div>
+                <div className="bg-gradient-to-r from-secondary to-accent h-2.5 rounded-full" style={{ width: `${journeyProgress}%` }}></div>
             </div>
         </div>
 

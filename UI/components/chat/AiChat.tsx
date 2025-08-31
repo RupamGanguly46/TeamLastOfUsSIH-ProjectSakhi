@@ -55,7 +55,7 @@ const AiChat: React.FC = () => {
         <div className="flex-1 p-4 overflow-y-auto">
           {messages.map((msg, index) => (
             <div key={index} className={`flex items-end mb-4 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
-                {msg.sender === 'ai' && <div className="w-8 h-8 rounded-full bg-gradient-to-br from-calm-cyan to-accent mr-3 flex-shrink-0"></div>}
+                {msg.sender === 'ai' && <div className="w-8 h-8 rounded-full bg-gradient-to-br from-secondary to-accent mr-3 flex-shrink-0"></div>}
                 <div className={`max-w-xs lg:max-w-md p-3 rounded-2xl ${msg.sender === 'user' ? 'bg-accent text-white rounded-br-none' : 'bg-white/80 text-text-body rounded-bl-none'}`}>
                   {msg.text}
                 </div>
@@ -63,7 +63,7 @@ const AiChat: React.FC = () => {
           ))}
           {isLoading && (
             <div className="flex items-end mb-4 justify-start">
-               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-calm-cyan to-accent mr-3 flex-shrink-0"></div>
+               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-secondary to-accent mr-3 flex-shrink-0"></div>
                <div className="max-w-xs lg:max-w-md p-3 rounded-2xl bg-white/80 text-text-body rounded-bl-none">
                   <div className="flex items-center space-x-1">
                       <div className="w-2 h-2 bg-gray-400 rounded-full animate-pulse"></div>

@@ -49,8 +49,8 @@ const App: React.FC = () => {
     if (storedTheme === 'dark' || storedTheme === 'light') {
       return storedTheme;
     }
-    // Default to system preference
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    // Default to light theme
+    return 'light';
   });
 
   useEffect(() => {
