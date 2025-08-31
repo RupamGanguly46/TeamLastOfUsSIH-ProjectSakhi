@@ -1,0 +1,34 @@
+.venv/
+__pycache__
+.env
+Chatbot/chatbot.log
+Chatbot/uploads
+Chatbot/conversations.db
+Chatbot/index_hash.txt
+Chatbot/.env
+Chatbot/static/audio
+
+# Logs
+UI/logs
+UI/*.log
+UI/npm-debug.log*
+UI/yarn-debug.log*
+UI/yarn-error.log*
+UI/pnpm-debug.log*
+UI/lerna-debug.log*
+
+UI/node_modules
+UI/dist
+UI/dist-ssr
+UI/*.local
+
+# Editor directories and files
+UI/.vscode/*
+UI/!.vscode/extensions.json
+UI/.idea
+UI/.DS_Store
+UI/*.suo
+UI/*.ntvs*
+UI/*.njsproj
+UI/*.sln
+UI/*.sw?
